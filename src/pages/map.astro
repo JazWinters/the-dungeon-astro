@@ -1,0 +1,86 @@
+---
+import Altpages from "../layout/altpages.astro"
+import "../assets/alt-pages.css"
+
+const mapPlots = [
+    {id: "The Silver Citadel - Capital", icon: "/img/castle-icon.svg", story: " Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."}, 
+    {id: "The Fracture - Rift", icon: "/img/rift-icon.svg", story: " Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."},
+    {id: "The Marsh -  Dungeon ", icon: "/img/dungeon-icon.svg", story: " Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."},
+    {id: "The Strong Hold - Dungeon ", icon: "/img/dungeon-icon.svg", story: " Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."}, 
+    {id: "The Pits - Dungeon", icon: "/img/dungeon-icon.svg", story: " Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."}, 
+    {id: "Fractured Gate - Rift", icon: "/img/rift-icon.svg", story: " Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."}, 
+    {id: "Marigold Kingdom - Kingdom", icon: "/img/castle-icon.svg", story: " Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."},  
+    {id: "The Broken Coast Dungeon", icon: "/img/dungeon-icon.svg", story: " Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."}, 
+    {id: "Nightloch Valley - Capital", icon: "/img/castle-icon.svg", story: " Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."}, 
+    {id: "The Fractured Ruins - Rift", icon: "/img/rift-icon.svg", story: " Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."}, 
+    
+
+
+]
+---
+<Altpages PageName="World Map" IconSrc="/img/map-symbol.svg">
+ 
+    <section class="map-content">
+        <img src="img/compass.svg" alt="" class="compass">   
+        <div class="map-plot-locations">  
+            {
+                mapPlots.map((map, index) => (
+                    <div class={`map-icon map-loc-${index}`} data-map={map.id}>
+                        <img src={map.icon}/>
+                    </div>
+                ))
+            }
+        </div>
+            {
+                mapPlots.map((map, index) => (
+                    <div class="map-overview" data-overview={map.id}>
+                        <img src={map.icon}/>
+                        <h5>{map.id}</h5>
+                        <p>{map.story}</p>
+                    </div>
+                ))
+            }
+            <script>
+                const mapIcon = document.querySelectorAll<HTMLElement>(".map-icon");
+                const locationSelected = document.querySelectorAll<HTMLElement>(".map-overview");
+                    mapIcon.forEach((icon) => {
+                        icon.addEventListener('click', () => { 
+
+                            const mapID = icon.dataset.map;
+
+                            locationSelected.forEach((overview) => {
+                                if (overview.dataset.overview === mapID) {
+                                    overview.classList.toggle("display");
+
+                                } else {
+                                    overview.classList.remove("display");
+
+                                }
+                            });
+                        });
+                    });
+                    import { gsap } from "gsap";
+				    import { ScrollTrigger } from "gsap/ScrollTrigger";
+  					gsap.registerPlugin(ScrollTrigger);
+				    const box = document.querySelectorAll(".map-overview");
+                        gsap.to(box, {
+                            scale: 0,
+                            duration: 0.5,
+                            ease: "linear",
+					        scrollTrigger:{
+					          trigger: "footer",
+					          start: "top 100%",
+					          toggleActions: "play reverse replay reverse",
+					        },
+					    })
+            </script>
+        
+    <div class="map-bg">
+        <img src="img/map-area-image.svg">
+    </div>
+
+
+            
+        
+    </section>
+</Altpages>

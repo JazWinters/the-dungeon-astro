@@ -1,0 +1,166 @@
+---
+import Main from "../layout/main.astro"
+
+
+const consoleIcon = [
+    {platform: "https://www.playstation.com/en-au/", icon: "fa-brands fa-playstation", name:"PlayStation"},
+    {platform: "https://www.xbox.com/en-AU/?msockid=3229ea2ade066e340dadfdb1df046f5a", icon: "fa-brands fa-xbox", name:"Xbox"},
+    {platform: "https://store.steampowered.com/", icon: "fa-brands fa-steam", name:"Steam"},
+    {platform: "https://play.google.com/store/games?device=windows", icon: "fa-brands fa-google-play",name:"Google Play"},
+    {platform: "https://games.apple.com/", icon: "fa-solid fa-rocket", name:"Apple Games"},
+]
+
+const featCardsAlpha = [
+    {img: "/img/gates.png"}, 
+]
+const featCardsBeta = [
+    {img: "/img/guildbanner.png"},
+]
+
+---
+
+<Main>
+	 <section class="hero-section">
+        <div id="leaves-overlay"></div>
+		<script>
+			import { gsap } from "gsap";
+			const leavesOverlay = document.querySelector<HTMLElement>("#leaves-overlay")!;
+
+			if(!leavesOverlay)	{
+				throw new Error("Couldn't find #leaves-overlay");
+				
+			}
+			for (let i = 0; i < 20; i++){
+			    createLeaf();
+			}
+			function createLeaf() {
+			    const leaf = document.createElement("div"); 
+			    leaf.classList.add("leaf-wrapper");
+			
+			    leaf.innerHTML = `
+			            <div class="leaf"></div>
+			    `;
+			    leavesOverlay.appendChild(leaf);
+			    animateLeaf(leaf);
+			}
+
+			function animateLeaf(leaf: HTMLDivElement) {
+			    // Starting Position (top-left)
+			        gsap.set(leaf, {
+			          x: gsap.utils.random(-150, -100),
+			          y: gsap.utils.random(-50, 100),
+			          scale: gsap.utils.random(0.5, 2),
+			        });
+			        // Main Flow
+			        gsap.to(leaf, {
+			          x: 1200,
+			          y: 200,
+			          duration: 10,
+			        //   opacity: 0,
+			          repeat: -1,
+			          ease:"none",
+			          delay: gsap.utils.random(0, 8)
+			        });
+			        // Slow Spins
+			        gsap.to(leaf, {
+			          rotation: 10,
+			          duration: 20,
+			          repeat: -1,
+			          ease:"none",
+			        });
+			}
+
+		</script>
+        <div class="text-overlay text">
+            <h5>The Dungeon</h5>
+            <h1>Begin Your Journey</h1>
+            <p>Explore. Fight. Discover</p>
+			<h3>AVAILABLE 27.07.2027</h3>
+            <a href="/preorder" class="cta-preorder">
+                <h3>PRE-ORDER</h3>
+                <img src="img/secondary-btn-default.svg" alt="gold ornate button" class="default">
+                <img src="img/secondary-btn-hover.svg" alt="golding gold ornate button" class="hover">
+			</a> 
+        </div>
+        <div class="btn-overlay">
+            <button id="play-pause-btn">
+                <i id="play-pause-icon" class="fa-solid fa-play"></i>
+            </button>
+
+        </div>  
+        <div class="bg-overlay"></div>
+        <video id="hero-vid" loop playsinline>
+            <source src="img/watermarked_preview.mp4" type="video/mp4">
+            Your browser does not support HTML5 video.
+        </video>
+		<script src="/scripts/nav.js" is:inline></script>
+    </section>
+	<div class="banner index">
+            <div class="console-box">
+				{
+					consoleIcon.map(box => (
+						<div class="console-icon text">
+							<a href={box.platform}>
+								<i class={box.icon}></i>
+								<p>{box.name}</p>
+							</a>
+						</div>
+					))	
+				}				
+			</div>
+			<script>
+				import { gsap } from "gsap";
+				import { ScrollTrigger } from "gsap/ScrollTrigger";
+  					gsap.registerPlugin(ScrollTrigger);
+				const box = document.querySelectorAll(".console-icon");
+					gsap.from(box, {
+					    scrollTrigger:{
+					      trigger: ".banner",
+					      start: "top 100%",
+						//   scrub: 3,
+					      toggleActions: "play play replay reset",
+					    //   markers: true,
+					    },
+					  opacity: 0, 
+					  y: 50,
+					  rotation: gsap.utils.random(-15, 15),
+					  duration: 0.8, 
+					  stagger: 0.15,
+					  ease: "elastic.out(1, 0.5)"
+					})
+			</script>
+            <img src="img/banner.svg" alt="">
+        </div>
+    <section class="featured-content">
+        <div id="hp-preview-alpha">
+        <div class="preview-cards-rect">
+				{
+					featCardsAlpha.map(card => (
+						<div class="card">
+						<img src={card.img}/>
+						</div>
+					))
+				}
+			</div>
+        <div class="feature-text-box">
+            <h5>Featured Section<br><br></h5>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+        </div>
+        </div>
+        <div id="hp-preview-beta">
+        <div class="preview-cards-square">
+			{
+				featCardsBeta.map(card => (
+					<div class="card">
+					<img src={card.img}/>
+					</div>
+				))
+			}
+		</div>
+        <div class="feature-text-box">
+            <h5>Featured Section<br><br></h5>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+        </div>
+        </div>
+    </section>
+</Main>

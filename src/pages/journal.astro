@@ -1,0 +1,81 @@
+---
+import Altpages from "../layout/altpages.astro"
+import "../assets/alt-pages.css"
+
+const loreCards = [
+                {id: "Characters", img: "/img/warrior.png", story: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+                },
+                {id: "Enemies", img: "/img/lore-page.png", story: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+                },
+                {id: "History", img: "/img/throne-room-history.png", story:"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+                },
+                {id: "Kings", img: "/img/throne-room-history.png", story: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+                },
+                {id: "Regions", img: "/img/throne-room-history.png", story: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+                },
+                {id: "The Fracture", img: "/img/lore-page.png", story: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+                },
+                {id: "World Walkers", img: "/img/lore-page.png", story: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+                },
+                {id: "Worlds", img: "/img/lore-page.png", story: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+                },
+                {id: "Wars", img: "/img/lore-page.png", story: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+                },
+]
+---
+<Altpages PageName="Lore" IconSrc="/img/journal-symbol.svg">
+
+            
+    <section class="lore-content-wrapper">
+            <div class="lore-content"> 
+                <div class="lore-btn-box">
+                    {
+                        loreCards.map(lore => (
+                            <button class="lore-btn prim-cta" data-lore={lore.id}><h3>{lore.id}</h3></button>
+                        ))
+                    }
+                </div>
+                    {
+                        loreCards.map((lore, index) => (
+                            <div class:list={["lore-content-inner", { display: index === 2 }]} data-overview={lore.id}>
+                                <img class="wrap-image" src={lore.img}/>
+                                <h5>{lore.id}</h5>
+                                <p>{lore.story}</p>
+                            </div>
+                        ))
+                    }
+            <script>
+                const loreBtn = document.querySelectorAll<HTMLElement>(".lore-btn");
+                const loreSelected = document.querySelectorAll<HTMLElement>(".lore-content-inner");
+                    loreBtn.forEach((button) => {
+                        button.addEventListener('click', () => { 
+
+                            const loreID = button.dataset.lore;
+
+                            loreBtn.forEach((btn) => {
+                                if (btn === button) {
+                                    btn.classList.add("button-selected");
+
+                                } else {
+                                    btn.classList.remove("button-selected");
+
+                                }
+                           });
+
+                            loreSelected.forEach((overview) => {
+                                if (overview.dataset.overview === loreID) {
+                                    overview.classList.add("display");
+
+                                } else {
+                                    overview.classList.remove("display");
+
+                                }
+                            });
+                        });
+                    });
+            </script>
+        </div>
+        <div class="bg-overlay"></div>
+        <div class="lore-page-bg"></div>
+    </section>
+</Altpages>

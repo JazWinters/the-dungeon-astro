@@ -1,0 +1,146 @@
+---
+import Altpages from "../layout/altpages.astro"
+import "../assets/alt-pages.css"
+
+const charCards = [ 
+    {
+        id: "Assassin", 
+        icon: "/img/assassin-symbol.svg", 
+        img: "/img/assassin.png", 
+        name: "Malakiah", 
+        title: "The Silent Throne", 
+        quote: "Darker than the void, quieter than shadow.", 
+        story:"Raised by an order sworn to erase history, Malakiah exists only in rumours. His blades have turned kingdoms into empty darkness.", 
+        abilities: [
+            {skill: "Shadowstep", detail: "Teleport behind enemies."},
+            {skill: "Poison Blade", detail: "Coat weapons in poison."}, 
+            {skill: "Muted Veil", detail: "Trap an opponent in a shroud of dark shadow."},
+        ],
+        ultimate:[{skill: "Execution", detail: "Deliver a massive critical attack."}]
+    },
+
+    {
+        id: "Druid", 
+        icon: "/img/druid-symbol.svg", 
+        img: "/img/Druid.png",
+        name: "Alaria", 
+        title: "The Emerald Goddess", 
+        quote: "Life is precious energy, borrowed from nature and returned to it.", 
+        story:"When the fire consumed her world, Alaria became the last voice of nature. Forest spirits answer her call, and ancient beasts walk beside her. ", 
+        abilities: [
+            {skill: "Cruel Vine", detail: "Entangle and damage enemies."},
+            {skill: "Spirit bloom", detail: "Heal allies."},
+            {skill: "Familiar call", detail: "Call forth an ancient creature."},
+        ],
+        ultimate:[{skill: "Nature’s Fury", detail: "Summon an unearthly force of nature."}]
+    }, 
+    {
+        id: "Mage", 
+        icon: "/img/mage-symbol.svg", 
+        img: "/img/mage.png",
+        name: "Seraphine", 
+        title: "The Astral weaver", 
+        quote: "The stars willingly give their energy.", 
+        story:"A Devoted priestess, Seraphine turned to celestial study in search of a way to reunite with her lost little sister, Jade. No event horizon will stop her from finding her.", 
+        abilities: [
+            {skill: "Sweet dreams", detail: "Consume a portion of an opponent’s health causing them to become unconscious."},
+            {skill: "Stellar Nova", detail: "Create a small magical explosion."},
+            {skill: "Dying Star", detail: "Create a small energetic implosion of dark matter."},
+        ],
+        ultimate:[{skill: "Astral cataclysm", detail: "Massive elemental explosion."}]
+
+    }, 
+    {
+        id: "Necromancer", 
+        icon: "/img/necromancer-symbol.svg", 
+        img: "/img/necromancer.png", 
+        name: "Nyx",
+        title: "The Soul Sovereign", 
+        quote: "Death is not the end; it is simply another army waiting to be awakened.", 
+        story: "Once a royal healer, Nyx sacrificed her soul to save an empire. She returned as something older than death itself, and wherever she walks, forgotten kings rise again.",
+        abilities: [
+            {skill: "Raise the Dead", detail: "Summon skeleton warriors"},
+            {skill: "Soul Drain", detail: "Steal health from an enemy."},
+            {skill: "Bone Prison", detail: "Trap an opponent in a cage of bones."}
+    ],
+        ultimate:[{skill: "Army of the Fallen", detail: "Summon an undead legion."}]
+    }, 
+    {
+        id: "Warrior", 
+        icon: "/img/warrior-symbol.svg", 
+        img: "/img/warrior.png",
+        name: "Lucien",
+        title: "The Iron Bastion", 
+        quote: "Steel breaks. Resolve doesn’t.", 
+        story: "The last commander of the citadel high guard, Lucien swore to protect the kingdom to his final breath. He could not stop it from falling to ash around him, but he survived, fought on, and vowed to rebuild.",
+        abilities: [
+            {skill: "Fortify", detail: "Become an immoveable force Shield"}, 
+            {skill:"Slam", detail: "Stun enemies"}, 
+            {skill:"Mighty Strike", detail: "Deal critical melee damage to opponents."}
+        ],
+        ultimate:[{skill: "Last Stand", detail: "Become nearly unkillable for a short time."}]
+    },     
+]
+---
+<Altpages PageName="Classes" IconSrc="/img/classes-symbol.svg">
+    <section class="character-preview-card select">
+        {
+            charCards.map(character => (
+                <button class="character-card open-button" data-character={character.id}>
+                    <h5>{character.id}</h5>
+                    <img class="char-symbol" src={character.icon}/>
+                    <div class="char-image">
+                        <img src={character.img}/>
+                    </div>
+                </button>
+            ))
+        }
+        <div id="charOverview" class="dropdown with-linear-gradient">
+        {
+            charCards.map(card => (
+                <div class="character-overview overview expand" data-overview={card.id}>
+                    <div class="character-overview-inner">
+
+                    <div class="character-card-img wrap-image">
+                        <img src={card.img}/>
+                    </div>
+                    <div class="char-details">
+                        <h5>{card.name}</h5>
+                        <h3>{card.title}</h3>
+                        <p><em>"{card.quote}"</em></p>
+                        <p>{card.story}</p>
+                        <h3>Abilities</h3>
+                        {card.abilities.map((item) => (
+                            <p><b>{item.skill}</b> - {item.detail}</p>
+                        ))}
+                        <h3>Ultimate</h3>
+                        {card.ultimate.map((item) => (
+                            <p><b>{item.skill}</b> - {item.detail}</p>
+                        ))}
+                     </div>
+
+                    </div> 
+                </div>
+            ))
+        }
+        <script>
+            const characterCards = document.querySelectorAll<HTMLElement>(".character-card");
+            const characterOverviews = document.querySelectorAll<HTMLElement>(".character-overview");
+
+            characterCards.forEach((card) => {
+                card.addEventListener('click', () => {
+                    const characterID = card.dataset.character;
+
+                    characterOverviews.forEach((overview) => {
+                        if (overview.dataset.overview === characterID) {
+                            overview.classList.toggle("open");
+                        } else {
+                            (overview.classList.remove("open"));
+                        }
+                    });
+                });
+            });
+        </script>
+        </div>
+    </section>
+</Altpages>

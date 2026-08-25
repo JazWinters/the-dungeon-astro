@@ -1,0 +1,72 @@
+---
+const footerLinks = [
+                {id: "News",
+                 list: [
+                {links : "#", name: "News"},
+                {links : "#", name: "Updates & Patch Notes"}, 
+                 ]}, 
+                {id: "Company",
+                 list: [
+                {links : "#", name: "Contact Us"}, 
+                {links : "#", name: "About Us"}, 
+                 ]}, 
+                {id: "Help",
+                 list: [
+                {links : "#", name: "FAQs"},
+                {links : "#", name: "Help"},
+                 ]}, 
+                {id: "Legal",
+                 list: [ 
+                {links : "#", name: "Terms of Service"},
+                {links : "#", name: "Privacy Policy"},
+                 ]}, 
+]
+const mediaIcon = [
+    {platform: "#", icon: "fa-brands fa-instagram"},
+    {platform: "#", icon: "fa-brands fa-discord"},
+    {platform: "#", icon: "fa-brands fa-steam"},
+    {platform: "#", icon: "fa-brands fa-youtube"},
+];
+---
+ <footer id="footer-nav-section">
+    <div class="footer-inner"> 
+        <div class="logo-footer">
+            <a href="/"><img src="img/footer-logo-text.svg" alt="td_logo" class="default"></a> 
+            <a href="/"><img src="img/footer-logo-text-focus.svg" alt="td_logo" class="hover"></a> 
+        </div>
+        <div class="footer-nav-menu">
+            {
+                footerLinks.map((section) => (
+                    <div class="footer-links">
+                        <h4>{section.id}</h4>
+                        {
+				        	section.list.map((item) => (
+				        		<div class="nav-link">
+				        			<a href={item.links}>
+				        				<p>{item.name}</p>
+				        			</a>
+				        		</div>
+				        	))	
+				        }
+                    </div>
+                ))
+            }
+        </div>
+        <!-- ===================================================== -->
+        <!-- Here I have repeated code for my social media links with in my header -->
+
+        <div id="footer-socials" class="media-icon-box"><h4>Follow Us</h4>
+                {
+					mediaIcon.map(link => (
+						<div class="nav-link">
+							<a href={link.platform}>
+								<i class={link.icon}></i>
+							</a>
+						</div>
+					))	
+				}
+            </div>
+    </div>   
+</footer>
+<!-- Trademark banner -->
+<div class="trademark"><p>© 2026 The Dungeon. All rights reserved.</p></div>

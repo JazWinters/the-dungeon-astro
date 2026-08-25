@@ -1,0 +1,28 @@
+---
+import Header from "../components/header.astro";
+import Main from "../layout/main.astro";
+import "../assets/alt-pages.css"
+
+---
+<Main showFooter={false} showForm={false}>
+
+    <section class="pre-order-form ">
+        <div class="pre-order-form-inner">
+            
+            <img src="img/footer-logo-text-focus.svg" alt="">
+            <h5>Pre Order Now</h5>
+            <p><em>Beyond the gates lies a world consumed by darkness. Dare to face what waits below</em><br><br><b>Available 07.07.2027.</b></p>
+            <form action="#" method="post">
+                <label for="name"><h2>Name (Required)</h2></label>
+                <input id="name" name="name" type="text" required placeholder="Name" class="form-input">
+                <label for="email"><h2>Email (Required)</h2></label>
+                <input id="email" name="email" type="text" required placeholder="Email" class="form-input">
+            </form>
+            <button class="cta-enter prim-cta" type="submit"><h3>ENTER</h3></button>
+        </div>
+        <div class="bg-overlay"></div>
+        <div class="bg-img"></div>
+    </section>
+
+
+</Main>

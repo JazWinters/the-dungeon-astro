@@ -1,0 +1,95 @@
+---
+import Altpages from "../layout/altpages.astro"
+import "../assets/alt-pages.css"
+
+const itemCards = [
+    {
+        id: "Greatsword",
+        name: "Phulassō", 
+        title: "The Watch", 
+        story: "Forged in the bloodiest battle the kingdom has ever known, this greatsword answers to Lucien alone — The Iron Bastion.", 
+        img: "/img/phulassō.png"
+    }, 
+    {
+        id: "Urn",
+        name: "Chronus Katheirxi", 
+        title: "Time imprisonment", 
+        story: "Nyx sacrificed her soul to save her kingdom, condemning herself to eternal imprisonment. Now she feeds the hunger that binds her, claiming the souls of those who cross her path and forcing them to remain at her side for eternity.",  
+        img: "/img/chronus-katheirxi.png"
+    }, 
+    {
+        id: "Artifact",
+        name: "Starfall", 
+        title: "Jades Heart", 
+        story: "The last fragment of Jades heart glows darker each day... Seraphine must find her sister before its too late!",  
+        img: "/img/starfall.png"
+    }, 
+    {
+        id: "Daggers",
+        name: "Void", 
+        title: "The Thief of Light", 
+        story: "Legend tells that these blades of darkness once claimed an entire world, leaving nothing behind but silence and shadow.", 
+        img: "/img/void.png"
+    }, 
+    {
+        id: "Staff",
+        name: "Gaïyra", 
+        title: "Smarágdion Gaïyra - Emerald Earth", 
+        story: "Wherever this ancient staff is carried, life awakens, turning barren wastelands into lush, verdant forests.", 
+        img: "/img/Gaïyra.png"
+    }, 
+]
+---
+<Altpages PageName="Items" IconSrc="/img/items-symbol.svg">
+ 
+    <section class="item-preview-card select">
+        {
+            itemCards.map(item => (
+                <button class="item-card" data-item={item.id}>
+                    <h5>{item.name}</h5>
+                    <img src={item.img}/>
+                </button>
+            ))
+        }
+        <div id="itemOverview" class="dropdown with-linear-gradient">
+            {
+                itemCards.map(card => (
+                    <div class="item-overview overview" data-overview={card.id}>
+                        <div class="item-overview-inner">
+                        <div class="item-card-img">
+                            <img src={card.img}/>
+                        </div>
+                        <div class="item-details">
+                            <h5>{card.name}</h5>
+                            <h3>{card.title}</h3>
+                            <p>{card.story}</p>
+                         </div>
+                        </div> 
+                    </div>
+                ))
+            }
+        <script>
+            const itemCards = document.querySelectorAll<HTMLElement>(".item-card");
+            const itemOverviews = document.querySelectorAll<HTMLElement>(".item-overview");
+
+            itemCards.forEach((card) => {
+                card.addEventListener('click', () => {
+                    const itemID = card.dataset.item;
+
+                    itemOverviews.forEach((overview) => {
+                        if (overview.dataset.overview === itemID) {
+                            overview.classList.toggle("open");
+                        } else {
+                            (overview.classList.remove("open"));
+                        }
+                    });
+                });
+            });
+        </script>
+        </div>
+    </section>
+
+</Altpages>
+
+
+           
